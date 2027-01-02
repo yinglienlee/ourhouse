@@ -4937,9 +4937,13 @@ void main() {
     let name="遊戲手把",labels,idx;
     if(isSwitchPro){
       name="Nintendo Switch Pro 控制器";
-      // Nintendo diamond: Right=A(confirm), Bottom=B(cancel), Left=Y(fly), Top=X(3rd-person); L/R/ZL/ZR/−/+
+      // Apple GameController/WebKit (iPadOS/iOS Chrome & Safari, macOS Safari) maps Switch Pro by printed labels (0=A,1=B,2=X,3=Y),
+      // whereas Chromium/Windows maps by W3C physical diamond position (0=B,1=A,2=Y,3=X).
+      const isAppleGC=/extended\s*gamepad/.test(id)||/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
       labels={confirm:"A",cancel:"B",fly:"Y",third:"X",down:"L",up:"R",mapExp:"ZL",sprint:"ZR",map:"−",menu:"+",home:"Home",fast:"壓左",resetZoom:"壓右",dpadLR:"◀▶"};
-      idx={confirm:1,cancel:0,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16};
+      idx=isAppleGC
+        ?{confirm:0,cancel:1,fly:3,third:2,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16}
+        :{confirm:1,cancel:0,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16};
     }else if(isDual){
       name="Logitech Dual Action 手把";
       labels={confirm:"2",cancel:"3",fly:"1",third:"4",down:"5",up:"6",mapExp:"7",sprint:"8",map:"9",menu:"10",fast:"11",resetZoom:"12",dpadLR:"◀▶"};
