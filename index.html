@@ -35,6 +35,7 @@ html.has-gamepad .gp-tip{display:block}
 html.has-gamepad .desk-tip{display:none}
 .drawer-gp-foot{display:none;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,248,232,.14);font-size:12px;color:rgba(255,248,232,.82);text-align:center}
 html.has-gamepad .drawer-gp-foot{display:block}
+html.has-gamepad #joy,html.has-gamepad #rctrl,html.has-gamepad .touch-tips,html.has-gamepad #mmode{display:none!important}
 .views-wrap{display:inline-flex;align-items:center;gap:0}
 .views-wrap .gp-badge{margin-left:4px;margin-right:2px}
 
@@ -4957,6 +4958,7 @@ void main() {
   function applyGpHints(gp){
     const connected=!!gp;
     root.classList.toggle("has-gamepad",connected);
+    if(connected){nu=null}
     const pk=Jt("prompt-kbd");
     if(!connected){
       gpActiveId=null;gpProfile=null;
