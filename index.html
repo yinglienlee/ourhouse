@@ -443,7 +443,7 @@ html.mode-mobile #keys{left:12px;right:12px;bottom:calc(var(--sab) + 16px);max-h
   <p id="say" role="status"></p>
   <p id="hint"></p>
 
-  <dl id="keys"><dt>W A S D</dt><dd>行走</dd><dt>滑鼠、← →</dt><dd>轉動視角</dd><dt>Ctrl + 方向鍵</dt><dd>平移（不轉向）</dd><dt>Alt+↑、Alt+↓</dt><dd>抬頭、低頭</dd><dt>E 或點擊</dt><dd>開門、關門、放下閣樓梯、坐下、躺下、起身</dd><dt>P</dt><dd>切換第一／第三人稱</dd><dt>V</dt><dd>飛行模式（俯瞰視角）</dd><dt>PgUp / PgDn、U / J</dt><dd>上升、下降（飛行模式）</dd><dt>C</dt><dd>定格目前人物並以新人物繼續走</dd><dt>N</dt><dd>切換為下一位人物</dd><dt>+、−、滾輪</dt><dd>縮放視野</dd><dt>T</dt><dd>捲尺測量（點擊兩點）</dd><dt>Shift</dt><dd>加速移動</dd><dt>Page Up / Page Down</dt><dd>切換樓層</dd><dt>O</dt><dd>開啟或關閉全部門</dd><dt>F</dt><dd>穿透家具</dd><dt>Home</dt><dd>返回首頁</dd><dt>M、H</dt><dd>隱藏平面圖、快捷鍵說明</dd><dt>手把 左／右搖桿</dt><dd>行走移動／轉動視角</dd><dt id="gp-k-face">手把 2／3／1</dt><dd>互動（確認）／返回／飛行</dd><dt id="gp-k-sh">手把 5／6／7／8</dt><dd>下樓／上樓（升降）／放大平面圖／按住加速</dd><dt id="gp-k-sys">手把 十字鍵／10／9</dt><dd>切換房間與縮放（選單導覽）／工具選單／平面圖</dd></dl>
+  <dl id="keys"><dt>W A S D</dt><dd>行走</dd><dt>滑鼠、← →</dt><dd>轉動視角</dd><dt>Ctrl + 方向鍵</dt><dd>平移（不轉向）</dd><dt>Alt+↑、Alt+↓</dt><dd>抬頭、低頭</dd><dt>E 或點擊</dt><dd>開門、關門、放下閣樓梯、坐下、躺下、起身</dd><dt>P</dt><dd>切換第一／第三人稱</dd><dt>V</dt><dd>飛行模式（俯瞰視角）</dd><dt>PgUp / PgDn、U / J</dt><dd>上升、下降（飛行模式）</dd><dt>C</dt><dd>定格目前人物並以新人物繼續走</dd><dt>N</dt><dd>切換為下一位人物</dd><dt>+、−、滾輪</dt><dd>縮放視野</dd><dt>T</dt><dd>捲尺測量（點擊兩點）</dd><dt>Shift</dt><dd>加速移動</dd><dt>Page Up / Page Down</dt><dd>切換樓層</dd><dt>O</dt><dd>開啟或關閉全部門</dd><dt>F</dt><dd>穿透家具</dd><dt>Home</dt><dd>返回首頁</dd><dt>M、H</dt><dd>隱藏平面圖、快捷鍵說明</dd><dt>手把 左／右搖桿</dt><dd>行走移動／轉動視角</dd><dt id="gp-k-face">手把 2／3／1</dt><dd>互動（確認）／返回／飛行</dd><dt id="gp-k-sh">手把 5／6／7／8</dt><dd>下樓／上樓（升降）／放大平面圖／按住加速</dd><dt id="gp-k-sys">手把 十字鍵／10／9</dt><dd id="gp-k-sys-desc">切換房間與縮放（選單導覽）／工具選單／平面圖</dd></dl>
 
   <div id="map">
     <button id="map-expand" aria-label="放大或縮小平面圖" title="放大平面圖"><span id="map-expand-ico">⤢</span><span class="gp-badge" data-gp="mapExp">7</span></button>
@@ -4937,19 +4937,19 @@ void main() {
     if(isSwitchPro){
       name="Nintendo Switch Pro 控制器";
       // Nintendo diamond: Right=A(confirm), Bottom=B(cancel), Left=Y(fly), Top=X(3rd-person); L/R/ZL/ZR/−/+
-      labels={confirm:"A",cancel:"B",fly:"Y",third:"X",down:"L",up:"R",mapExp:"ZL",sprint:"ZR",map:"−",menu:"+",fast:"壓左",resetZoom:"壓右",dpadLR:"◀▶"};
-      idx={confirm:1,cancel:0,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
+      labels={confirm:"A",cancel:"B",fly:"Y",third:"X",down:"L",up:"R",mapExp:"ZL",sprint:"ZR",map:"−",menu:"+",home:"Home",fast:"壓左",resetZoom:"壓右",dpadLR:"◀▶"};
+      idx={confirm:1,cancel:0,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16};
     }else if(isDual){
       name="Logitech Dual Action 手把";
       labels={confirm:"2",cancel:"3",fly:"1",third:"4",down:"5",up:"6",mapExp:"7",sprint:"8",map:"9",menu:"10",fast:"11",resetZoom:"12",dpadLR:"◀▶"};
       // Standard mapping maps Dual Action button 2->0, 3->1, 1->2, 4->3; raw DirectInput uses 1->0, 2->1, 3->2, 4->3
       idx=(!isStd)
-        ?{confirm:1,cancel:2,fly:0,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11}
-        :{confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
+        ?{confirm:1,cancel:2,fly:0,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:-1}
+        :{confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:-1};
     }else{
       name=(gp&&gp.id||"遊戲手把").slice(0,28);
-      labels={confirm:"A",cancel:"B",fly:"X",third:"Y",down:"LB",up:"RB",mapExp:"LT",sprint:"RT",map:"Back",menu:"Start",fast:"L3",resetZoom:"R3",dpadLR:"◀▶"};
-      idx={confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
+      labels={confirm:"A",cancel:"B",fly:"X",third:"Y",down:"LB",up:"RB",mapExp:"LT",sprint:"RT",map:"Back",menu:"Start",home:"Home",fast:"L3",resetZoom:"R3",dpadLR:"◀▶"};
+      idx={confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16};
     }
     return{isSwitchPro,isDual,isStd,name,labels,idx};
   }
@@ -4978,10 +4978,11 @@ void main() {
     if(foot)foot.textContent=`十字鍵移動 · [${L.confirm}] 確認 · [${L.cancel}] 關閉`;
     const gptip=Jt("gptip");
     if(gptip)gptip.textContent=`${gpProfile.name}已連線：左搖桿行走、右搖桿轉向、[${L.confirm}] 互動、[${L.fly}] 飛行、[${L.down}]/[${L.up}] 上下樓層、[${L.menu}] 工具選單`;
-    const kf=Jt("gp-k-face"),ks=Jt("gp-k-sh"),ky=Jt("gp-k-sys");
+    const kf=Jt("gp-k-face"),ks=Jt("gp-k-sh"),ky=Jt("gp-k-sys"),kyd=Jt("gp-k-sys-desc");
     if(kf)kf.textContent=`手把 ${L.confirm}／${L.cancel}／${L.fly}`;
     if(ks)ks.textContent=`手把 ${L.down}／${L.up}／${L.mapExp}／${L.sprint}`;
-    if(ky)ky.textContent=`手把 十字鍵／${L.menu}／${L.map}`;
+    if(ky)ky.textContent=L.home?`手把 十字鍵／${L.menu}／${L.map}／${L.home}`:`手把 十字鍵／${L.menu}／${L.map}`;
+    if(kyd)kyd.textContent=L.home?"切換房間與縮放（選單導覽）／工具選單／平面圖／回到起點":"切換房間與縮放（選單導覽）／工具選單／平面圖";
     window.__gpHint=`左搖桿移動 · 右搖桿轉向 · [${L.confirm}] 互動 · [${L.sprint}] 加速 · [${L.menu}] 選單`;
     try{ip()}catch{}
   }
@@ -5261,6 +5262,12 @@ void main() {
 
     if(gpEdge(gp,I.resetZoom)&&inHouse){
       ST();
+    }
+
+    if(I.home>=0&&gpEdge(gp,I.home)&&inHouse){
+      if(drawerOpen){setDrawer(false);gpClearFocus()}
+      if(objOpen){setObjPanel(false);gpClearFocus()}
+      uu();
     }
 
     gpPrev=gp.buttons.map((_,idx)=>gpBtn(gp,idx));
