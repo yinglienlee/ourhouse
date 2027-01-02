@@ -31,7 +31,7 @@ html.input-kbd .pill-btn[aria-pressed=true] .gp-badge[data-kbd]{background:rgba(
 html.input-touch .gp-badge{display:none!important}
 html.input-gp .tools button[aria-pressed=true] .gp-badge,html.input-gp .pill-btn[aria-pressed=true] .gp-badge,html.input-gp #mmenu[aria-expanded=true] .gp-badge,html.input-gp .big .gp-badge{background:var(--ink);color:var(--gold)}
 html.input-gp #map-expand{width:auto;padding:0 6px;gap:2px}
-html.input-gp #prompt-kbd{display:inline-block;background:var(--gold);color:var(--ink);border-radius:999px;min-width:24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+html.input-gp #prompt #prompt-kbd{display:inline-block;background:var(--gold);color:var(--ink);border-radius:999px;min-width:24px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 html.input-kbd #prompt kbd{display:inline-block}
 html.input-gp #erase kbd,html.input-touch #prompt kbd{display:none!important}
 .desk-tip,.gp-tip{display:none}
@@ -241,7 +241,6 @@ html.mode-mobile .pill-btn{padding:0 11px;font-size:13px}
 html.mode-mobile #map{width:118px;height:128px}
 
 html.mode-mobile #prompt{top:calc(50% + 26px);padding:5px 8px 5px 12px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:12}
-html.mode-mobile #prompt kbd{display:none}
 html.mode-mobile #what{font-size:15px;padding:0 8px;min-height:38px}
 html.mode-mobile #erase{font-size:14px;min-height:38px}
 html.mode-mobile #hint{bottom:calc(var(--sab) + 12px);font-size:12px;padding:5px 11px;border-radius:999px;max-width:52vw;white-space:normal;text-align:center;opacity:.85;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -318,11 +317,11 @@ html.mode-mobile #keys{left:12px;right:12px;bottom:calc(var(--sab) + 16px);max-h
       <button id="fname"></button>
     </span>
     <span class="top-right">
-      <span class="views-wrap"><select id="views" aria-label="前往視角或房間"></select><span class="gp-badge" data-gp="dpadLR">◀▶</span></span>
+      <span class="views-wrap"><select id="views" aria-label="前往視角或房間"></select><span class="gp-badge" data-gp="dpadLR" data-kbd="[ ]">[ ]</span></span>
       <button id="mfly" class="pill-btn" aria-pressed="false" aria-label="切換飛行模式">飛行<span class="gp-badge" data-gp="fly" data-kbd="V">V</span></button>
       <button id="mmap" class="pill-btn" aria-pressed="true" aria-label="切換平面圖">平面圖<span class="gp-badge" data-gp="map" data-kbd="M">M</span></button>
-      <button id="mobj" class="pill-btn" aria-pressed="false" aria-label="開啟物件控制面板">物件</button>
-      <button id="mmenu" class="pill-btn icon-btn" aria-label="開啟工具選單" aria-expanded="false">☰<span class="gp-badge" data-gp="menu">10</span></button>
+      <button id="mobj" class="pill-btn" aria-pressed="false" aria-label="開啟物件控制面板">物件<span class="gp-badge" data-gp="obj" data-kbd="B">B</span></button>
+      <button id="mmenu" class="pill-btn icon-btn" aria-label="開啟工具選單" aria-expanded="false">☰<span class="gp-badge" data-gp="menu" data-kbd="Q">Q</span></button>
     </span>
   </div>
 
@@ -451,7 +450,7 @@ html.mode-mobile #keys{left:12px;right:12px;bottom:calc(var(--sab) + 16px);max-h
   <p id="say" role="status"></p>
   <p id="hint"></p>
 
-  <dl id="keys"><dt class="k-kbd">W A S D</dt><dd class="k-kbd">行走</dd><dt class="k-kbd">滑鼠、← →</dt><dd class="k-kbd">轉動視角</dd><dt class="k-kbd">Ctrl + 方向鍵</dt><dd class="k-kbd">平移（不轉向）</dd><dt class="k-kbd">Alt+↑、Alt+↓</dt><dd class="k-kbd">抬頭、低頭</dd><dt class="k-kbd">E 或點擊</dt><dd class="k-kbd">開門、關門、放下閣樓梯、坐下、躺下、起身</dd><dt class="k-kbd">P</dt><dd class="k-kbd">切換第一／第三人稱</dd><dt class="k-kbd">V</dt><dd class="k-kbd">飛行模式（俯瞰視角）</dd><dt class="k-kbd">PgUp / PgDn、U / J</dt><dd class="k-kbd">上升、下降（飛行模式）</dd><dt class="k-kbd">C</dt><dd class="k-kbd">定格目前人物並以新人物繼續走</dd><dt class="k-kbd">N</dt><dd class="k-kbd">切換為下一位人物</dd><dt class="k-kbd">+、−、滾輪</dt><dd class="k-kbd">縮放視野</dd><dt class="k-kbd">T</dt><dd class="k-kbd">捲尺測量（點擊兩點）</dd><dt class="k-kbd">Shift</dt><dd class="k-kbd">加速移動</dd><dt class="k-kbd">Page Up / Page Down</dt><dd class="k-kbd">切換樓層</dd><dt class="k-kbd">O</dt><dd class="k-kbd">開啟或關閉全部門</dd><dt class="k-kbd">F</dt><dd class="k-kbd">穿透家具</dd><dt class="k-kbd">Home</dt><dd class="k-kbd">返回首頁</dd><dt class="k-kbd">M、H</dt><dd class="k-kbd">隱藏平面圖、快捷鍵說明</dd><dt class="k-gp">手把 左／右搖桿</dt><dd class="k-gp">行走移動／轉動視角</dd><dt id="gp-k-face" class="k-gp">手把 2／3／1</dt><dd class="k-gp">互動（確認）／返回／飛行</dd><dt id="gp-k-sh" class="k-gp">手把 5／6／7／8</dt><dd class="k-gp">下樓／上樓（升降）／放大平面圖／按住加速</dd><dt id="gp-k-sys" class="k-gp">手把 十字鍵／10／9</dt><dd id="gp-k-sys-desc" class="k-gp">切換房間與縮放（選單導覽）／工具選單／平面圖</dd></dl>
+  <dl id="keys"><dt class="k-kbd">W A S D</dt><dd class="k-kbd">行走</dd><dt class="k-kbd">滑鼠、← →</dt><dd class="k-kbd">轉動視角</dd><dt class="k-kbd">Ctrl + 方向鍵</dt><dd class="k-kbd">平移（不轉向）</dd><dt class="k-kbd">Alt+↑、Alt+↓</dt><dd class="k-kbd">抬頭、低頭</dd><dt class="k-kbd">E 或點擊</dt><dd class="k-kbd">開門、關門、放下閣樓梯、坐下、躺下、起身</dd><dt class="k-kbd">P</dt><dd class="k-kbd">切換第一／第三人稱</dd><dt class="k-kbd">V</dt><dd class="k-kbd">飛行模式（俯瞰視角）</dd><dt class="k-kbd">PgUp / PgDn、U / J</dt><dd class="k-kbd">上升、下降（飛行模式）</dd><dt class="k-kbd">C</dt><dd class="k-kbd">定格目前人物並以新人物繼續走</dd><dt class="k-kbd">N</dt><dd class="k-kbd">切換為下一位人物</dd><dt class="k-kbd">+、−、滾輪</dt><dd class="k-kbd">縮放視野</dd><dt class="k-kbd">T</dt><dd class="k-kbd">捲尺測量（點擊兩點）</dd><dt class="k-kbd">Shift</dt><dd class="k-kbd">加速移動</dd><dt class="k-kbd">Page Up / Page Down</dt><dd class="k-kbd">切換樓層</dd><dt class="k-kbd">O</dt><dd class="k-kbd">開啟或關閉全部門</dd><dt class="k-kbd">F</dt><dd class="k-kbd">穿透家具</dd><dt class="k-kbd">Home</dt><dd class="k-kbd">返回首頁</dd><dt class="k-kbd">[ / ]</dt><dd class="k-kbd">切換視角或房間</dd><dt class="k-kbd">B</dt><dd class="k-kbd">開啟或關閉物件調整面板</dd><dt class="k-kbd">Q</dt><dd class="k-kbd">開啟或關閉工具選單</dd><dt class="k-kbd">M、H</dt><dd class="k-kbd">隱藏平面圖、快捷鍵說明</dd><dt class="k-gp">手把 左／右搖桿</dt><dd class="k-gp">行走移動／轉動視角</dd><dt id="gp-k-face" class="k-gp">手把 2／3／1／4</dt><dd class="k-gp">互動（確認）／返回／飛行／物件面板</dd><dt id="gp-k-sh" class="k-gp">手把 5／6／7／8</dt><dd class="k-gp">下樓／上樓（升降）／放大平面圖／按住加速</dd><dt id="gp-k-sys" class="k-gp">手把 十字鍵／10／9</dt><dd id="gp-k-sys-desc" class="k-gp">切換房間與縮放（選單導覽）／工具選單／平面圖</dd></dl>
 
   <div id="map">
     <button id="map-expand" aria-label="放大或縮小平面圖" title="放大平面圖"><span id="map-expand-ico">⤢</span><span class="gp-badge" data-gp="mapExp">7</span></button>
@@ -4953,7 +4952,17 @@ void main() {
   Jt("mhome").addEventListener("click",()=>{uu();setDrawer(false)});
 
   // Close tools panel on Escape or one-shot actions
-  addEventListener("keydown",e=>{if(e.code==="Escape"&&drawerOpen){setDrawer(false)}});
+  addEventListener("keydown",e=>{
+    if(e.code==="Escape"&&drawerOpen){setDrawer(false);return}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    const tag=e.target&&e.target.tagName;
+    if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+    if(!Nn||!Jt("start").hidden)return;
+    if(e.code==="BracketLeft"){e.preventDefault();gpCycleView(-1)}
+    else if(e.code==="BracketRight"){e.preventDefault();gpCycleView(1)}
+    else if(e.code==="KeyB"&&!e.repeat){e.preventDefault();if(drawerOpen)setDrawer(false);setObjPanel(!objOpen)}
+    else if(e.code==="KeyQ"&&!e.repeat){e.preventDefault();if(objOpen)setObjPanel(false);setDrawer(!drawerOpen)}
+  });
   for(let id of["swap","zoom","doorsall","clone","nextp","nobody","third","fly","tapeb","clear","help","mmode"]){
     Jt(id)?.addEventListener("click",()=>setDrawer(false));
   }
@@ -4974,21 +4983,21 @@ void main() {
       // Apple GameController/WebKit (iPadOS/iOS Chrome & Safari, macOS Safari) maps Switch Pro by printed labels (0=A,1=B,2=X,3=Y),
       // whereas Chromium/Windows maps by W3C physical diamond position (0=B,1=A,2=Y,3=X).
       const isAppleGC=/extended\s*gamepad/.test(id)||/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-      labels={confirm:"A",cancel:"B",fly:"Y",third:"X",down:"L",up:"R",mapExp:"ZL",sprint:"ZR",map:"−",menu:"+",home:"Home",fast:"壓左",resetZoom:"壓右",dpadLR:"◀▶"};
+      labels={confirm:"A",cancel:"B",fly:"Y",obj:"X",third:"壓左",down:"L",up:"R",mapExp:"ZL",sprint:"ZR",map:"−",menu:"+",home:"Home",resetZoom:"壓右",dpadLR:"◀▶"};
       idx=isAppleGC
-        ?{confirm:0,cancel:1,fly:3,third:2,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16}
-        :{confirm:1,cancel:0,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16};
+        ?{confirm:0,cancel:1,fly:3,obj:2,third:10,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,resetZoom:11,home:16}
+        :{confirm:1,cancel:0,fly:2,obj:3,third:10,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,resetZoom:11,home:16};
     }else if(isDual){
       name="Logitech Dual Action 手把";
-      labels={confirm:"2",cancel:"3",fly:"1",third:"4",down:"5",up:"6",mapExp:"7",sprint:"8",map:"9",menu:"10",fast:"11",resetZoom:"12",dpadLR:"◀▶"};
+      labels={confirm:"2",cancel:"3",fly:"1",obj:"4",third:"11",down:"5",up:"6",mapExp:"7",sprint:"8",map:"9",menu:"10",resetZoom:"12",dpadLR:"◀▶"};
       // Standard mapping maps Dual Action button 2->0, 3->1, 1->2, 4->3; raw DirectInput uses 1->0, 2->1, 3->2, 4->3
       idx=(!isStd)
-        ?{confirm:1,cancel:2,fly:0,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:-1}
-        :{confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:-1};
+        ?{confirm:1,cancel:2,fly:0,obj:3,third:10,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,resetZoom:11,home:-1}
+        :{confirm:0,cancel:1,fly:2,obj:3,third:10,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,resetZoom:11,home:-1};
     }else{
       name=(gp&&gp.id||"遊戲手把").slice(0,28);
-      labels={confirm:"A",cancel:"B",fly:"X",third:"Y",down:"LB",up:"RB",mapExp:"LT",sprint:"RT",map:"Back",menu:"Start",home:"Home",fast:"L3",resetZoom:"R3",dpadLR:"◀▶"};
-      idx={confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11,home:16};
+      labels={confirm:"A",cancel:"B",fly:"X",obj:"Y",third:"L3",down:"LB",up:"RB",mapExp:"LT",sprint:"RT",map:"Back",menu:"Start",home:"Home",resetZoom:"R3",dpadLR:"◀▶"};
+      idx={confirm:0,cancel:1,fly:2,obj:3,third:10,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,resetZoom:11,home:16};
     }
     return{isSwitchPro,isDual,isStd,name,labels,idx};
   }
@@ -5015,7 +5024,7 @@ void main() {
     const gptip=Jt("gptip");
     if(gptip)gptip.textContent=`${gpProfile.name}已連線：左搖桿行走、右搖桿轉向、[${L.confirm}] 互動、[${L.fly}] 飛行、[${L.down}]/[${L.up}] 上下樓層、[${L.menu}] 工具選單`;
     const kf=Jt("gp-k-face"),ks=Jt("gp-k-sh"),ky=Jt("gp-k-sys"),kyd=Jt("gp-k-sys-desc");
-    if(kf)kf.textContent=`手把 ${L.confirm}／${L.cancel}／${L.fly}`;
+    if(kf)kf.textContent=`手把 ${L.confirm}／${L.cancel}／${L.fly}／${L.obj}`;
     if(ks)ks.textContent=`手把 ${L.down}／${L.up}／${L.mapExp}／${L.sprint}`;
     if(ky)ky.textContent=L.home?`手把 十字鍵／${L.menu}／${L.map}／${L.home}`:`手把 十字鍵／${L.menu}／${L.map}`;
     if(kyd)kyd.textContent=L.home?"切換房間與縮放（選單導覽）／工具選單／平面圖／回到起點":"切換房間與縮放（選單導覽）／工具選單／平面圖";
@@ -5174,7 +5183,7 @@ void main() {
     Ge("已中斷遊戲手把連線");
   });
   addEventListener("pointerdown",gpClearFocus,{passive:true});
-  addEventListener("keydown",()=>{setInputMode("kbd")},{passive:true});
+  addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||/^(Meta|Control|Alt|Shift|PrintScreen|CapsLock|NumLock|ScrollLock|F\d+)$/.test(e.key))return;setInputMode("kbd")},{passive:true});
   addEventListener("touchstart",()=>{if(root.classList.contains("has-gamepad"))root.classList.remove("gp-hide-touch");setInputMode("touch")},{passive:true});
 
   function pollGamepad(now){
@@ -5320,16 +5329,19 @@ void main() {
       setFly(!flyOn);
     }
 
+    if(gpEdge(gp,I.obj)&&inHouse){
+      if(drawerOpen)setDrawer(false);
+      setObjPanel(!objOpen);
+      if(objOpen)setTimeout(()=>gpMoveFocus("down"),0);
+      else gpClearFocus();
+    }
+
     if(gpEdge(gp,I.third)&&inHouse){
       sp(!ti);
     }
 
     if(gpEdge(gp,I.mapExp)&&inHouse){
       mapExp.click();
-    }
-
-    if(gpEdge(gp,I.fast)&&inHouse){
-      mfast.click();
     }
 
     if(gpEdge(gp,I.resetZoom)&&inHouse){
