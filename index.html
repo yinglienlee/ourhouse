@@ -4923,23 +4923,35 @@ void main() {
     Jt(id)?.addEventListener("click",()=>setDrawer(false));
   }
 
-  // === Gamepad / Joystick Support (Logitech Dual Action + Standard Gamepads) ===
+  // === Gamepad / Joystick Support (Nintendo Switch Pro + Logitech Dual Action + Standard Gamepads) ===
   let gpPrev=[],gpFocusEl=null,gpLastT=performance.now(),gpNavRepeat={dir:null,next:0};
   let gpActiveId=null,gpProfile=null;
   const GP_DZ=0.15;
 
   function detectGpProfile(gp){
     const id=(gp&&gp.id||"").toLowerCase();
-    const isDual=/dual\s*action|046d.*c216|c216.*046d|rumblepad|precision|wingman/.test(id);
+    const isSwitchPro=/pro\s*controller|057e.*2009|2009.*057e|nintendo.*pro|switch\s*pro|nintendo\s*co\.,?\s*ltd/.test(id);
+    const isDual=!isSwitchPro&&/dual\s*action|046d.*c216|c216.*046d|rumblepad|precision|wingman/.test(id);
     const isStd=gp&&gp.mapping==="standard";
-    const labels=isDual
-      ?{confirm:"2",cancel:"3",fly:"1",third:"4",down:"5",up:"6",mapExp:"7",sprint:"8",map:"9",menu:"10",fast:"11",resetZoom:"12",dpadLR:"◀▶"}
-      :{confirm:"A",cancel:"B",fly:"X",third:"Y",down:"LB",up:"RB",mapExp:"LT",sprint:"RT",map:"Back",menu:"Start",fast:"L3",resetZoom:"R3",dpadLR:"◀▶"};
-    // Standard mapping maps Dual Action button 2->0, 3->1, 1->2, 4->3; raw DirectInput uses 1->0, 2->1, 3->2, 4->3
-    const idx=(!isStd&&isDual)
-      ?{confirm:1,cancel:2,fly:0,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11}
-      :{confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
-    return{isDual,isStd,labels,idx};
+    let name="遊戲手把",labels,idx;
+    if(isSwitchPro){
+      name="Nintendo Switch Pro 控制器";
+      // Nintendo diamond: Right=A(confirm), Bottom=B(cancel), Left=Y(fly), Top=X(3rd-person); L/R/ZL/ZR/−/+
+      labels={confirm:"A",cancel:"B",fly:"Y",third:"X",down:"L",up:"R",mapExp:"ZL",sprint:"ZR",map:"−",menu:"+",fast:"L3",resetZoom:"R3",dpadLR:"◀▶"};
+      idx={confirm:1,cancel:0,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
+    }else if(isDual){
+      name="Logitech Dual Action 手把";
+      labels={confirm:"2",cancel:"3",fly:"1",third:"4",down:"5",up:"6",mapExp:"7",sprint:"8",map:"9",menu:"10",fast:"11",resetZoom:"12",dpadLR:"◀▶"};
+      // Standard mapping maps Dual Action button 2->0, 3->1, 1->2, 4->3; raw DirectInput uses 1->0, 2->1, 3->2, 4->3
+      idx=(!isStd)
+        ?{confirm:1,cancel:2,fly:0,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11}
+        :{confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
+    }else{
+      name=(gp&&gp.id||"遊戲手把").slice(0,28);
+      labels={confirm:"A",cancel:"B",fly:"X",third:"Y",down:"LB",up:"RB",mapExp:"LT",sprint:"RT",map:"Back",menu:"Start",fast:"L3",resetZoom:"R3",dpadLR:"◀▶"};
+      idx={confirm:0,cancel:1,fly:2,third:3,down:4,up:5,mapExp:6,sprint:7,map:8,menu:9,fast:10,resetZoom:11};
+    }
+    return{isSwitchPro,isDual,isStd,name,labels,idx};
   }
 
   function applyGpHints(gp){
@@ -5086,7 +5098,7 @@ void main() {
     if(e.gamepad){
       gpActiveId=e.gamepad.id;
       applyGpHints(e.gamepad);
-      Ge(`已連接遊戲手把：${(e.gamepad.id||"控制器").slice(0,28)}`);
+      Ge(`已連接：${gpProfile?.name||"遊戲手把"}`);
     }
   });
   addEventListener("gamepaddisconnected",()=>{
@@ -5117,7 +5129,9 @@ void main() {
     const uiBox=gpActiveContainer();
     const inStart=uiBox===Jt("start");
     const inMenu=uiBox===drawer;
-    const inWalk=!inStart&&!inMenu&&Nn&&B;
+    const inObj=uiBox===Jt("obj-panel");
+    const inUI=inStart||inMenu||inObj;
+    const inWalk=!inUI&&Nn&&B;
 
     const [lx,ly]=gpStick(gp.axes[0]||0,gp.axes[1]||0);
     const [rx,ry]=gpStick(gp.axes[2]||0,gp.axes[3]||0);
@@ -5158,7 +5172,7 @@ void main() {
     }
 
     if(fireDir){
-      if(inStart||inMenu){
+      if(inUI){
         gpMoveFocus(fireDir);
       }else if(inWalk){
         if(fireDir==="left")gpCycleView(-1);
@@ -5184,7 +5198,7 @@ void main() {
     }
 
     if(gpEdge(gp,I.confirm)){
-      if(inStart||inMenu){
+      if(inUI){
         if(gpFocusEl){
           gpFocusEl.click();
           if(!gpActiveContainer())gpClearFocus();
@@ -5199,6 +5213,8 @@ void main() {
     if(gpEdge(gp,I.cancel)){
       if(inMenu){
         setDrawer(false);gpClearFocus();
+      }else if(inObj){
+        setObjPanel(false);gpClearFocus();
       }else if(inStart){
         const hd=Jt("house-details");
         if(hd&&hd.open)hd.open=false;
